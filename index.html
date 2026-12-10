@@ -1,0 +1,1230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AreaPro CMA (Beta) — Support Documentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --color-canvas: oklch(100% 0 0);
+        --color-surface: oklch(100% 0 0);
+        --color-surface-muted: oklch(94.5% 0.003 250);
+        --color-surface-strong: oklch(91.5% 0.004 250);
+        --color-ink: oklch(21% 0.008 250);
+        --color-ink-secondary: oklch(48% 0.008 250);
+        --color-ink-muted: oklch(63% 0.006 250);
+        --color-rule: oklch(88.5% 0.004 250);
+        --color-accent: oklch(88% 0.065 240);
+        --color-accent-strong: oklch(62% 0.15 248);
+        --color-accent-ink: oklch(25% 0.025 250);
+        --color-focus: oklch(62% 0.15 248);
+        --color-danger: oklch(58% 0.18 25);
+        --color-success: oklch(58% 0.13 150);
+
+        --font-display: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
+        --font-body: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
+        --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+        --space-3xs: 4px;
+        --space-2xs: 8px;
+        --space-xs: 12px;
+        --space-sm: 16px;
+        --space-md: 24px;
+        --space-lg: 32px;
+        --space-xl: 48px;
+        --space-2xl: 64px;
+
+        --radius-control: 12px;
+        --radius-row: 16px;
+        --radius-bubble: 24px;
+        --radius-panel: 28px;
+        --radius-pill: 999px;
+
+        --shadow-float: 0 4px 14px oklch(20% 0.01 250 / 0.07);
+        --shadow-persist: 0 14px 42px oklch(20% 0.01 250 / 0.10);
+
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        --dur-fast: 140ms;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-body);
+        font-size: 16px;
+        color: var(--color-ink);
+        background: var(--color-canvas);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: var(--color-accent-strong);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--color-focus);
+        outline-offset: 2px;
+      }
+
+      /* Top Navigation — Quiet utility floating bar */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: color-mix(in oklch, var(--color-canvas) 90%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--color-rule);
+      }
+
+      .topbar-inner {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: var(--space-xs) var(--space-md);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-sm);
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2xs);
+        font-weight: 600;
+        font-size: 15px;
+        letter-spacing: -0.01em;
+        color: var(--color-ink);
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 9px;
+        border-radius: var(--radius-pill);
+        font-size: 12px;
+        font-weight: 500;
+        background: var(--color-surface-muted);
+        color: var(--color-ink-secondary);
+      }
+
+      .nav {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-3xs);
+        padding: 4px;
+        border-radius: var(--radius-pill);
+        background: var(--color-surface);
+        border: 1px solid var(--color-rule);
+        box-shadow: var(--shadow-float);
+      }
+
+      .nav button {
+        appearance: none;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        padding: 6px 14px;
+        border-radius: var(--radius-pill);
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--color-ink-secondary);
+        font-family: inherit;
+        transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+      }
+
+      .nav button:hover {
+        color: var(--color-ink);
+        background: var(--color-surface-muted);
+      }
+
+      .nav button.active {
+        background: var(--color-accent);
+        color: var(--color-accent-ink);
+        font-weight: 600;
+      }
+
+      /* Main Container */
+      .container {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: var(--space-xl) var(--space-md) var(--space-2xl);
+      }
+
+      .page-header {
+        margin-bottom: var(--space-lg);
+      }
+
+      .page-header h1 {
+        margin: 0 0 var(--space-2xs);
+        font-family: var(--font-display);
+        font-size: clamp(1.75rem, 2.2vw, 2rem);
+        font-weight: 600;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        color: var(--color-ink);
+      }
+
+      .page-header p {
+        margin: 0;
+        max-width: 68ch;
+        color: var(--color-ink-secondary);
+        font-size: 15px;
+      }
+
+      /* Meta bar & Callouts — inset muted planes, no heavy boxes */
+      .meta-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-xs) var(--space-md);
+        padding: var(--space-sm) var(--space-md);
+        background: var(--color-surface);
+        border: 1px solid var(--color-rule);
+        border-radius: var(--radius-row);
+        box-shadow: var(--shadow-float);
+        margin-bottom: var(--space-xl);
+        font-size: 14px;
+        color: var(--color-ink-secondary);
+      }
+
+      .meta-bar strong {
+        color: var(--color-ink);
+        font-weight: 600;
+      }
+
+      .callout {
+        padding: var(--space-sm) var(--space-md);
+        border-radius: var(--radius-row);
+        background: color-mix(in oklch, var(--color-accent) 45%, var(--color-canvas));
+        color: var(--color-accent-ink);
+        font-size: 14px;
+        margin: var(--space-sm) 0 var(--space-md);
+      }
+
+      .callout strong {
+        font-weight: 600;
+      }
+
+      /* Sections — Grouping beats boxing: flat white planes separated by hairlines & whitespace */
+      .section {
+        padding: var(--space-lg) 0;
+        border-top: 1px solid var(--color-rule);
+      }
+
+      .section:first-of-type {
+        border-top: none;
+        padding-top: 0;
+      }
+
+      .section h2 {
+        margin: 0 0 var(--space-sm);
+        font-size: 19px;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        color: var(--color-ink);
+      }
+
+      .section h3 {
+        margin: var(--space-md) 0 var(--space-2xs);
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--color-ink);
+      }
+
+      .section p {
+        margin: 0 0 var(--space-xs);
+        max-width: 68ch;
+        font-size: 15px;
+        color: var(--color-ink);
+      }
+
+      .section ul,
+      .section ol {
+        margin: 0 0 var(--space-xs);
+        padding-left: 20px;
+        max-width: 68ch;
+        font-size: 15px;
+      }
+
+      .section li {
+        margin-bottom: var(--space-2xs);
+      }
+
+      .section li:last-child,
+      .section p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* Core Workflow — Single-column horizontal cards with animated glint connectors */
+      .steps-flow {
+        display: flex;
+        flex-direction: column;
+        margin-top: var(--space-md);
+      }
+
+      .step-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 1.05fr);
+        align-items: center;
+        gap: var(--space-md);
+        padding: var(--space-md);
+        border-radius: var(--radius-row);
+        background: var(--color-surface);
+        border: 1px solid var(--color-rule);
+        box-shadow: var(--shadow-float);
+      }
+
+      @media (max-width: 720px) {
+        .step-card {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .step-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .step-num {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--color-accent-strong);
+      }
+
+      .step-card h3 {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--color-ink);
+      }
+
+      .step-card p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--color-ink-secondary);
+        line-height: 1.55;
+      }
+
+      /* Subtle vertical connector with long-faded animated gradient glint */
+      .step-connector {
+        position: relative;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 26%, black 74%, transparent 100%);
+        mask-image: linear-gradient(to bottom, transparent 0%, black 26%, black 74%, transparent 100%);
+      }
+
+      .step-connector::before {
+        content: "";
+        width: 2px;
+        height: 100%;
+        border-radius: 999px;
+        background: var(--color-rule);
+      }
+
+      .step-connector::after {
+        content: "";
+        position: absolute;
+        top: -100%;
+        width: 2px;
+        height: 110%;
+        border-radius: 999px;
+        background: linear-gradient(
+          to bottom,
+          transparent 0%,
+          color-mix(in oklch, var(--color-accent-strong) 25%, transparent) 22%,
+          var(--color-accent-strong) 50%,
+          color-mix(in oklch, var(--color-accent-strong) 25%, transparent) 78%,
+          transparent 100%
+        );
+        animation: glint-flow 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      }
+
+      .step-connector:nth-of-type(4)::after { animation-delay: 0.55s; }
+      .step-connector:nth-of-type(6)::after { animation-delay: 1.1s; }
+      .step-connector:nth-of-type(8)::after { animation-delay: 1.65s; }
+
+      @keyframes glint-flow {
+        0% { transform: translateY(0%); opacity: 0; }
+        18% { opacity: 0.9; }
+        82% { opacity: 0.9; }
+        100% { transform: translateY(190%); opacity: 0; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .step-connector::after {
+          animation: none;
+          top: 0;
+          opacity: 0.45;
+        }
+      }
+
+      /* Real app screenshots inside each step card (click to expand) */
+      .step-visual {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border-radius: var(--radius-control);
+        border: 1px solid var(--color-rule);
+        background: var(--color-canvas);
+        overflow: hidden;
+        box-shadow: 0 2px 8px oklch(20% 0.01 250 / 0.04);
+        cursor: zoom-in;
+        transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+      }
+
+      .step-visual:hover {
+        border-color: var(--color-rule-strong);
+        box-shadow: 0 4px 16px oklch(20% 0.01 250 / 0.08);
+      }
+
+      .step-visual img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      dialog.lightbox {
+        padding: 0;
+        border: 1px solid var(--color-rule);
+        border-radius: var(--radius-row);
+        background: var(--color-surface);
+        box-shadow: 0 24px 64px oklch(15% 0.01 250 / 0.24);
+        max-width: min(94vw, 1280px);
+        max-height: 92vh;
+        overflow: hidden;
+      }
+
+      dialog.lightbox::backdrop {
+        background: oklch(15% 0.01 250 / 0.55);
+        backdrop-filter: blur(4px);
+      }
+
+      dialog.lightbox img {
+        display: block;
+        max-width: 100%;
+        max-height: 88vh;
+        width: auto;
+        height: auto;
+        cursor: zoom-out;
+      }
+
+      /* Tables */
+      .table-wrap {
+        overflow-x: auto;
+        margin-top: var(--space-xs);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: var(--space-xs) var(--space-sm);
+        border-bottom: 1px solid var(--color-rule);
+      }
+
+      th {
+        font-weight: 600;
+        font-size: 13px;
+        color: var(--color-ink-secondary);
+        white-space: nowrap;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      code {
+        font-family: var(--font-mono);
+        font-size: 13px;
+        background: var(--color-surface-muted);
+        padding: 2px 6px;
+        border-radius: 6px;
+        color: var(--color-ink);
+      }
+
+      .ui-msg {
+        font-weight: 600;
+        color: var(--color-danger);
+      }
+
+      /* Screenshots */
+      .screenshot-grid {
+        display: grid;
+        gap: var(--space-md);
+        margin-top: var(--space-sm);
+      }
+
+      .screenshot-card {
+        margin: 0;
+        border: 1px solid var(--color-rule);
+        border-radius: var(--radius-row);
+        overflow: hidden;
+        background: var(--color-canvas);
+        box-shadow: var(--shadow-float);
+      }
+
+      .screenshot-card figcaption {
+        padding: var(--space-xs) var(--space-sm);
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--color-ink-secondary);
+        border-bottom: 1px solid var(--color-rule);
+        background: var(--color-surface-muted);
+      }
+
+      .screenshot-card img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      /* Quick Jump Pills */
+      .jump-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2xs);
+        margin-bottom: var(--space-lg);
+      }
+
+      .jump-links a {
+        padding: 5px 12px;
+        border-radius: var(--radius-pill);
+        font-size: 13px;
+        font-weight: 500;
+        background: var(--color-surface-muted);
+        color: var(--color-ink-secondary);
+        transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+      }
+
+      .jump-links a:hover {
+        background: var(--color-accent);
+        color: var(--color-accent-ink);
+        text-decoration: none;
+      }
+
+      .tab-panel[hidden] {
+        display: none;
+      }
+
+      @media print {
+        .topbar,
+        .jump-links {
+          display: none;
+        }
+        .screenshot-card {
+          box-shadow: none;
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          AreaPro CMA Support
+          <span class="badge">Beta</span>
+        </div>
+        <nav class="nav" role="tablist" aria-label="Documentation">
+          <button type="button" role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview" class="active">
+            1-Pager Overview
+          </button>
+          <button type="button" role="tab" id="tab-error-states" aria-selected="false" aria-controls="panel-error-states">
+            Error States &amp; Edge Cases
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="panel-overview" class="tab-panel" role="tabpanel" aria-labelledby="tab-overview">
+
+      <div class="page-header">
+        <h1>AreaPro CMA (Beta) — Support 1-Pager</h1>
+        <p>Quick reference for Support &amp; Partner Success during the network beta.</p>
+      </div>
+
+      <div class="meta-bar">
+        <div><strong>Status:</strong> Early Access Beta (feature-flagged for network teams)</div>
+        <div><strong>Platform:</strong> Desktop web only</div>
+        <div>
+          <strong>Feedback &amp; Bugs:</strong>
+          <a href="https://mzpa58e39tq.typeform.com/to/UTTsO9pI" target="_blank" rel="noreferrer">
+            AreaPro CMA Beta Feedback Form
+          </a>
+        </div>
+      </div>
+
+      <section class="section">
+        <h2>What is AreaPro CMA?</h2>
+        <p>
+          <strong>AreaPro CMA</strong> is an AI-assisted Comparative Market Analysis builder inside
+          AreaPro. Agents enter a subject property address and move from raw MLS listings to a
+          client-ready, branded CMA report—either step by step or via <strong>One-Shot CMA</strong>
+          (automated end-to-end build)—with an AI assistant alongside the workspace at every step.
+        </p>
+        <ul>
+          <li>
+            <strong>CMAs List (<code>/cmas</code>):</strong> View, search, filter by stage, sort,
+            reopen, download PDF, share, or delete saved CMAs.
+          </li>
+          <li>
+            <strong>CMA Builder (<code>/cma</code> &amp; <code>/cma/:id</code>):</strong> The 5-step
+            workspace and AI assistant.
+          </li>
+          <li>
+            <strong>CMA Settings (<code>/settings/cma</code>):</strong> Controls how new CMAs
+            automatically pick, filter, score, and price comparables.
+          </li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>Core Workflow (5 Steps)</h2>
+        <div class="steps-flow">
+          <div class="step-card">
+            <div class="step-copy">
+              <span class="step-num">Step 1</span>
+              <h3>Subject Property</h3>
+              <p>
+                Enter an address to auto-populate property details and photos. Users can edit any
+                field, upload/reorder photos, or adjust map coordinates. Includes
+                <strong>One-Shot CMA</strong> to run the full flow automatically.
+              </p>
+            </div>
+            <button type="button" class="step-visual" data-lightbox="./screenshots/step-1.png" aria-label="Expand Step 1: Subject Property screenshot">
+              <img src="./screenshots/step-1.png" alt="Step 1: Subject Property — address, photo gallery, and property details" loading="lazy" />
+            </button>
+          </div>
+
+          <div class="step-connector" aria-hidden="true"></div>
+
+          <div class="step-card">
+            <div class="step-copy">
+              <span class="step-num">Step 2</span>
+              <h3>Comparables</h3>
+              <p>
+                Interactive map + list of nearby MLS listings with similarity scoring (0–100).
+                Filter by status, price, beds/baths, sqft, distance, date, draw a custom map
+                polygon, or manually add a comparable.
+              </p>
+            </div>
+            <button type="button" class="step-visual" data-lightbox="./screenshots/step-2.png" aria-label="Expand Step 2: Comparables screenshot">
+              <img src="./screenshots/step-2.png" alt="Step 2: Comparables — interactive map and ranked MLS comparable list" loading="lazy" />
+            </button>
+          </div>
+
+          <div class="step-connector" aria-hidden="true"></div>
+
+          <div class="step-card">
+            <div class="step-copy">
+              <span class="step-num">Step 3</span>
+              <h3>Adjustments</h3>
+              <p>
+                Side-by-side adjustment grid comparing the subject against selected comps. AI
+                suggests rates derived from local sales; agents can inspect rate logic, override
+                cells, toggle rows, or enter amounts manually.
+              </p>
+            </div>
+            <button type="button" class="step-visual" data-lightbox="./screenshots/step-3.png" aria-label="Expand Step 3: Adjustments screenshot">
+              <img src="./screenshots/step-3.png" alt="Step 3: Adjustments — side-by-side comparable adjustment grid" loading="lazy" />
+            </button>
+          </div>
+
+          <div class="step-connector" aria-hidden="true"></div>
+
+          <div class="step-card">
+            <div class="step-copy">
+              <span class="step-num">Step 4</span>
+              <h3>Pricing</h3>
+              <p>
+                Generates a suggested price / price range based on adjusted comparables plus an
+                AI-drafted pricing narrative. Agents can override both with their local expertise.
+              </p>
+            </div>
+            <button type="button" class="step-visual" data-lightbox="./screenshots/step-4.png" aria-label="Expand Step 4: Pricing screenshot">
+              <img src="./screenshots/step-4.png" alt="Step 4: Pricing — pricing strategy cards and market overview" loading="lazy" />
+            </button>
+          </div>
+
+          <div class="step-connector" aria-hidden="true"></div>
+
+          <div class="step-card">
+            <div class="step-copy">
+              <span class="step-num">Step 5</span>
+              <h3>Report</h3>
+              <p>
+                Multi-page visual report editor with templates, themes, branding, maps, charts, and
+                photos. Export a print-ready <strong>PDF</strong> or generate a client-facing
+                <strong>Share Link</strong> with optional expiration and password protection.
+              </p>
+            </div>
+            <button type="button" class="step-visual" data-lightbox="./screenshots/step-5.png" aria-label="Expand Step 5: Report screenshot">
+              <img src="./screenshots/step-5.png" alt="Step 5: Report — multi-page visual report editor with page list and export controls" loading="lazy" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>AI Assistant &amp; CMA Settings</h2>
+        <ul>
+          <li>
+            <strong>Built-in AI Chat:</strong> Sits beside the workspace on desktop (resizable split
+            or toggle with <code>Cmd/Ctrl + \</code>). Can expand/swap comps, tweak adjustments,
+            update CMA Settings, and edit report content.
+          </li>
+          <li>
+            <strong>Autosave:</strong> Saves automatically in the background (locally in the browser
+            and to the server).
+          </li>
+          <li>
+            <strong>CMA Settings (<code>/settings/cma</code>):</strong> Four tabs control how new
+            CMAs start—<strong>Picking</strong> (target count &amp; similarity floor),
+            <strong>Gates</strong> (strict eligibility rules), <strong>Scoring</strong> (0–100
+            weights), and <strong>Price</strong> (default price display).
+          </li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>Known Beta Limitations</h2>
+        <div class="callout">
+          <strong>Set expectations early:</strong> This is an early beta release. Always remind
+          agents to review AI-suggested comparables, adjustments, and pricing before sharing with
+          clients.
+        </div>
+        <ul>
+          <li>
+            <strong>Desktop only:</strong> Mobile/tablet layouts are rough right now. Advise users
+            to work on a desktop or laptop browser.
+          </li>
+          <li>
+            <strong>MLS &amp; data gaps:</strong> Missing listings or incomplete property records
+            are expected in some markets. Have partners log the address/market via the
+            <a href="https://mzpa58e39tq.typeform.com/to/UTTsO9pI" target="_blank" rel="noreferrer">
+              AreaPro CMA Beta Feedback Form
+            </a>
+            (and remind them they can manually add comps or edit subject details in the meantime).
+          </li>
+          <li>
+            <strong>Thin comparables on initial search:</strong> In some areas, the initial query
+            returns very few comps due to behind-the-scenes <strong>Gates</strong> and
+            <strong>Picking</strong> rules in <code>/settings/cma</code>. Have the user widen
+            filters/map area or relax Gates in CMA Settings.
+          </li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>Escalating Feedback &amp; Bugs</h2>
+        <ul>
+          <li>
+            <strong>Partner feedback, MLS data gaps, or feature requests:</strong> Send the partner
+            to the
+            <a href="https://mzpa58e39tq.typeform.com/to/UTTsO9pI" target="_blank" rel="noreferrer">
+              AreaPro CMA Beta Feedback Form
+            </a>
+            .
+          </li>
+          <li>
+            <strong>Blocking bugs:</strong> Capture the CMA URL (<code>/cma/:id</code>), subject
+            address, browser, and a screenshot of any error banner, then log it via the
+            <a href="https://mzpa58e39tq.typeform.com/to/UTTsO9pI" target="_blank" rel="noreferrer">
+              feedback form
+            </a>
+            or internal escalation channel. Need to decode a specific error? See the
+            <a href="#error-states" data-tab-link="error-states">Error States &amp; Edge Cases Guide</a>.
+          </li>
+        </ul>
+      </section>
+    
+      </div>
+
+      <div id="panel-error-states" class="tab-panel" role="tabpanel" aria-labelledby="tab-error-states" hidden>
+
+      <div class="page-header">
+        <h1>Error States &amp; Edge Cases Guide</h1>
+        <p>
+          Troubleshooting reference extracted from the AreaPro CMA codebase. Log recurring bugs or
+          MLS data gaps via the
+          <a href="https://mzpa58e39tq.typeform.com/to/UTTsO9pI" target="_blank" rel="noreferrer">
+            AreaPro CMA Beta Feedback Form
+          </a>
+          .
+        </p>
+      </div>
+
+      <nav class="jump-links" aria-label="Jump to section">
+        <a href="#visual-ref">Visual Reference</a>
+        <a href="#setup">1. Setup &amp; One-Shot</a>
+        <a href="#comparables">2. Comparables &amp; Map</a>
+        <a href="#adjustments">3. Adjustments</a>
+        <a href="#pricing">4. Pricing</a>
+        <a href="#chat">5. AI Chat</a>
+        <a href="#saving">6. Saving &amp; Sync</a>
+        <a href="#report">7. Report, PDF &amp; Share</a>
+        <a href="#shared-link">8. Client Shared Link</a>
+        <a href="#settings">9. List &amp; Settings</a>
+      </nav>
+
+      <section id="visual-ref" class="section">
+        <h2>Visual Reference</h2>
+        <div class="screenshot-grid">
+          <figure class="screenshot-card">
+            <figcaption>Setup, Comparables Search &amp; Adjustments Errors</figcaption>
+            <img
+              src="./screenshots/error-states-1-setup-search-adjustments.png"
+              alt="Setup, Comparables Search, and Adjustments error states"
+            />
+          </figure>
+          <figure class="screenshot-card">
+            <figcaption>Pricing, AI Chat, Autosave &amp; Report Errors</figcaption>
+            <img
+              src="./screenshots/error-states-2-pricing-chat-report.png"
+              alt="Pricing, AI Chat, Autosave, and Report error states"
+            />
+          </figure>
+          <figure class="screenshot-card">
+            <figcaption>Client-Facing Shared Report Unavailable</figcaption>
+            <img
+              src="./screenshots/error-states-3-shared-report-unavailable.png"
+              alt="Shared report unavailable or expired"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section id="setup" class="section">
+        <h2>1. Setup &amp; One-Shot CMA</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>What the user sees</th>
+                <th>What it means</th>
+                <th>What to tell the user</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="ui-msg">We could not finish your CMA</span> (with Try again)</td>
+                <td>
+                  Automated One-Shot CMA failed or timed out (90s comp search / 60s AI summary).
+                  Subject property is usually already saved.
+                </td>
+                <td>
+                  Click <strong>Try again</strong>. If it fails repeatedly in a sparse market, run a
+                  step-by-step CMA instead and log the address via the
+                  <a href="https://mzpa58e39tq.typeform.com/to/UTTsO9pI" target="_blank" rel="noreferrer">feedback form</a>.
+                </td>
+              </tr>
+              <tr>
+                <td>Missing subject details or off-target map pin</td>
+                <td>Public record / MLS data for that address is incomplete or geocoded slightly off.</td>
+                <td>
+                  Edit any subject field directly and drag/adjust coordinates in Step 1. Report
+                  recurring data gaps via the
+                  <a href="https://mzpa58e39tq.typeform.com/to/UTTsO9pI" target="_blank" rel="noreferrer">feedback form</a>.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="comparables" class="section">
+        <h2>2. Comparables, Map Search &amp; Thin Results</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>What the user sees</th>
+                <th>What it means</th>
+                <th>What to tell the user</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Thin / very few comparables returned</td>
+                <td>
+                  Known beta behavior: behind-the-scenes <strong>Gates</strong> and
+                  <strong>Picking</strong> rules in <code>/settings/cma</code> filter out listings,
+                  or MLS coverage is sparse.
+                </td>
+                <td>
+                  1) Widen filters or map area.<br />
+                  2) Relax strict rules in <strong>CMA Settings &rarr; Gates &amp; Picking</strong>.<br />
+                  3) Use <strong>Add Comparable</strong> to add listings manually.<br />
+                  4) Log the market via the
+                  <a href="https://mzpa58e39tq.typeform.com/to/UTTsO9pI" target="_blank" rel="noreferrer">feedback form</a>.
+                </td>
+              </tr>
+              <tr>
+                <td><span class="ui-msg">Search failed</span> (map status pill)</td>
+                <td>Comparable search request errored (network drop, backend error, or timeout).</td>
+                <td>Click <strong>Retry</strong> or refresh. Log persistent area errors via the feedback form.</td>
+              </tr>
+              <tr>
+                <td><span class="ui-msg">The dataset could not load.</span></td>
+                <td>Failed to load the comparable dataset for the current CMA.</td>
+                <td>Click <strong>Try again</strong> and verify internet connection.</td>
+              </tr>
+              <tr>
+                <td><span class="ui-msg">Couldn&rsquo;t load more. Try again, or search again to refresh the list.</span></td>
+                <td>Pagination request failed or the search session went stale.</td>
+                <td>Click <strong>Try again</strong>; if that fails, re-run the search.</td>
+              </tr>
+              <tr>
+                <td>Map / Place search unavailable</td>
+                <td>Browser blocked Google Maps/Places scripts (ad blocker, VPN, or offline).</td>
+                <td>Disable ad/script blockers for AreaPro and refresh.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="adjustments" class="section">
+        <h2>3. Adjustments</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>What the user sees</th>
+                <th>What it means</th>
+                <th>What to tell the user</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="ui-msg">Couldn&rsquo;t calculate adjustments. You can still enter amounts yourself.</span></td>
+                <td>Initial AI/server adjustment calculation failed.</td>
+                <td>Click <strong>Retry</strong>, or enter adjustment amounts manually in the grid.</td>
+              </tr>
+              <tr>
+                <td><span class="ui-msg">Couldn&rsquo;t recalculate. Your last numbers are still shown.</span></td>
+                <td>Recalculation after an edit failed; previous values were preserved.</td>
+                <td>Check connection and click <strong>Retry</strong>.</td>
+              </tr>
+              <tr>
+                <td><span class="ui-msg">&lt;N&gt; comparable(s) could not be added to the adjustments</span></td>
+                <td>One or more selected comps couldn&rsquo;t sync into the grid (missing data or API error).</td>
+                <td>Remove and re-add the comp, or check if it&rsquo;s missing key fields (sqft, sale price).</td>
+              </tr>
+              <tr>
+                <td><span class="ui-msg">Couldn&rsquo;t read local sales. Check your connection and try again.</span></td>
+                <td>Adjustment Rates drawer couldn&rsquo;t fetch local sales to derive suggested rates.</td>
+                <td>Reconnect and retry, or enter custom rates manually in the drawer.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="pricing" class="section">
+        <h2>4. Pricing (Estimate)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>What the user sees</th>
+                <th>What it means</th>
+                <th>What to tell the user</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="ui-msg">Couldn&rsquo;t calculate the estimate. You can still enter your price yourself.</span></td>
+                <td>Valuation/estimate calculation failed on the server.</td>
+                <td>Click <strong>Retry</strong>, or type a recommended price manually and continue to Report.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="chat" class="section">
+        <h2>5. AI Chat &amp; Connection</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>What the user sees</th>
+                <th>What it means</th>
+                <th>What to tell the user</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="ui-msg">Something went wrong.</span></td>
+                <td>AI assistant hit an unexpected error mid-response.</td>
+                <td>Resend the prompt or try a smaller, more specific request.</td>
+              </tr>
+              <tr>
+                <td><span class="ui-msg">The request ran for eight minutes without finishing, so I ended it. Nothing you chose was changed.</span></td>
+                <td>AI watchdog stopped a stalled request after 8 minutes. No user selections were altered.</td>
+                <td>Retry with a smaller, single-step prompt.</td>
+              </tr>
+              <tr>
+                <td><span class="ui-msg">offline &mdash; messages will fail until you reconnect</span></td>
+                <td>Browser detected no internet connection.</td>
+                <td>Reconnect to the internet before sending chat messages.</td>
+              </tr>
+              <tr>
+                <td><span class="ui-msg">Expired</span> (on a chat file chip)</td>
+                <td>Attached file expired from temporary storage.</td>
+                <td>Re-upload the file if the assistant still needs it.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="saving" class="section">
+        <h2>6. Saving &amp; Sync</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>What the user sees</th>
+                <th>What it means</th>
+                <th>What to tell the user</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="ui-msg">Couldn&rsquo;t save &mdash; retrying</span> (header)</td>
+                <td>Background server autosave failed. Retries every 20s; local browser copy is kept.</td>
+                <td>Keep the tab open until the indicator clears and check internet connection.</td>
+              </tr>
+              <tr>
+                <td><span class="ui-msg">Your report changes could not be saved to the server</span> (toast)</td>
+                <td>Report editor changes failed to sync to the backend.</td>
+                <td>Wait until back online and make a minor edit to trigger a fresh save.</td>
+              </tr>
+              <tr>
+                <td>Browser &ldquo;Leave site?&rdquo; prompt</td>
+                <td>Triggered when navigating away with unsaved changes still in flight.</td>
+                <td>Stay on the page for a few seconds so autosave can finish.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="report" class="section">
+        <h2>7. Report Builder, PDF Export &amp; Sharing</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>What the user sees</th>
+                <th>What it means</th>
+                <th>What to tell the user</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="ui-msg">Export failed. Your report is unchanged.</span> / <span class="ui-msg">Could not make the PDF from here</span></td>
+                <td>PDF generation failed (empty report, map image failed, or server timeout).</td>
+                <td>Retry from inside the Report step. Reload the report if a map image looks broken.</td>
+              </tr>
+              <tr>
+                <td><span class="ui-msg">Couldn&rsquo;t create the link.</span></td>
+                <td>Failed to generate a public share link.</td>
+                <td>Retry after confirming the report has finished saving.</td>
+              </tr>
+              <tr>
+                <td><span class="ui-msg">The link expired. A new one is being made.</span></td>
+                <td>Previous share link passed expiration; app is rotating it automatically.</td>
+                <td>Wait a moment for the new link, then copy and send the new URL.</td>
+              </tr>
+              <tr>
+                <td><span class="ui-msg">Confirm the subject first, then add images.</span></td>
+                <td>Tried uploading report images before Step 1 (Subject Property) was saved.</td>
+                <td>Complete Step 1 first, then upload images.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="shared-link" class="section">
+        <h2>8. Client-Facing Shared Report (<code>/cma/s/:token</code>)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>What the client sees</th>
+                <th>What it means</th>
+                <th>What to tell the user</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="ui-msg">Couldn&rsquo;t open the report</span> &mdash; <em>It may have been turned off or expired.</em></td>
+                <td>Invalid, revoked, disabled, and expired links all show the same screen for privacy.</td>
+                <td>Have the agent open the CMA, check Share settings, and send a fresh link.</td>
+              </tr>
+              <tr>
+                <td><span class="ui-msg">Couldn&rsquo;t open the report</span> &mdash; <em>Check your connection and try again.</em></td>
+                <td>Network error while loading the shared report.</td>
+                <td>Have the client check their connection and click <strong>Try again</strong>.</td>
+              </tr>
+              <tr>
+                <td><span class="ui-msg">That password isn&rsquo;t right. Try again.</span> / <span class="ui-msg">Too many tries. Please wait&hellip;</span></td>
+                <td>Wrong password or rate-limited after repeated failed attempts.</td>
+                <td>Confirm the password with the agent; wait the cooldown if rate-limited.</td>
+              </tr>
+              <tr>
+                <td><span class="ui-msg">Couldn&rsquo;t create the PDF. Try again.</span></td>
+                <td>PDF download failed from the client&rsquo;s shared view.</td>
+                <td>Retry, or have the agent export and email the PDF directly.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="settings" class="section">
+        <h2>9. CMAs List &amp; CMA Settings</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>What the user sees</th>
+                <th>What it means</th>
+                <th>What to tell the user</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="ui-msg">Could not delete the CMA. It is still in your list.</span></td>
+                <td>Delete request failed on <code>/cmas</code>.</td>
+                <td>Refresh the page and try deleting again.</td>
+              </tr>
+              <tr>
+                <td><span class="ui-msg">Could not save your preferences. Try again.</span></td>
+                <td>Saving CMA Settings failed.</td>
+                <td>Retry saving. Note: Save stays disabled if any tab has an inline red validation error.</td>
+              </tr>
+              <tr>
+                <td><span class="ui-msg">Select at least one status.</span></td>
+                <td>All listing statuses were unchecked in CMA Defaults.</td>
+                <td>Keep at least one listing status selected (e.g., Sold).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    
+      </div>
+    </main>
+
+    <dialog id="lightbox" class="lightbox" aria-label="Expanded screenshot">
+      <img src="" alt="" />
+    </dialog>
+
+    <script>
+      (function () {
+        const tabs = {
+          overview: {
+            btn: document.getElementById("tab-overview"),
+            panel: document.getElementById("panel-overview"),
+          },
+          "error-states": {
+            btn: document.getElementById("tab-error-states"),
+            panel: document.getElementById("panel-error-states"),
+          },
+        };
+
+        function showTab(name, scrollTop) {
+          const key = name === "error-states" ? "error-states" : "overview";
+          Object.entries(tabs).forEach(([k, t]) => {
+            const active = k === key;
+            t.btn.classList.toggle("active", active);
+            t.btn.setAttribute("aria-selected", String(active));
+            t.panel.hidden = !active;
+          });
+          if (scrollTop) window.scrollTo({ top: 0, behavior: "instant" });
+        }
+
+        tabs.overview.btn.addEventListener("click", () => {
+          history.replaceState(null, "", "#overview");
+          showTab("overview", true);
+        });
+        tabs["error-states"].btn.addEventListener("click", () => {
+          history.replaceState(null, "", "#error-states");
+          showTab("error-states", true);
+        });
+
+        document.querySelectorAll("[data-tab-link]").forEach((el) => {
+          el.addEventListener("click", (e) => {
+            e.preventDefault();
+            const target = el.getAttribute("data-tab-link");
+            history.replaceState(null, "", "#" + target);
+            showTab(target, true);
+          });
+        });
+
+        function syncFromHash() {
+          const hash = window.location.hash.replace("#", "");
+          if (!hash || hash === "overview") {
+            showTab("overview", false);
+          } else if (hash === "error-states" || document.querySelector("#panel-error-states #" + CSS.escape(hash))) {
+            showTab("error-states", false);
+          }
+        }
+
+        window.addEventListener("hashchange", syncFromHash);
+        syncFromHash();
+
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = lightbox.querySelector("img");
+        document.querySelectorAll("[data-lightbox]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const img = btn.querySelector("img");
+            lightboxImg.src = btn.getAttribute("data-lightbox");
+            lightboxImg.alt = img ? img.alt : "";
+            lightbox.showModal();
+          });
+        });
+        lightbox.addEventListener("click", () => lightbox.close());
+      })();
+    </script>
+  </body>
+</html>
