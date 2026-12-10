@@ -511,6 +511,45 @@
         height: auto;
       }
 
+      /* Inline error banner screenshots grouped under each troubleshooting section */
+      .error-shots {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);
+        margin-top: var(--space-md);
+      }
+
+      .error-shot {
+        margin: 0;
+        padding: var(--space-sm);
+        border-radius: var(--radius-row);
+        background: var(--color-surface);
+        border: 1px solid var(--color-rule);
+        box-shadow: var(--shadow-float);
+      }
+
+      .error-shot figcaption {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--color-ink-secondary);
+        margin-bottom: var(--space-2xs);
+      }
+
+      .error-shot img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        border-radius: var(--radius-control);
+      }
+
+      .error-shot img.pill-shot {
+        max-width: 180px;
+      }
+
+      .error-shot img.card-shot {
+        max-width: 440px;
+      }
+
       /* Quick Jump Pills */
       .jump-links {
         display: flex;
@@ -789,7 +828,6 @@
       </div>
 
       <nav class="jump-links" aria-label="Jump to section">
-        <a href="#visual-ref">Visual Reference</a>
         <a href="#setup">1. Setup &amp; One-Shot</a>
         <a href="#comparables">2. Comparables &amp; Map</a>
         <a href="#adjustments">3. Adjustments</a>
@@ -800,33 +838,6 @@
         <a href="#shared-link">8. Client Shared Link</a>
         <a href="#settings">9. List &amp; Settings</a>
       </nav>
-
-      <section id="visual-ref" class="section">
-        <h2>Visual Reference</h2>
-        <div class="screenshot-grid">
-          <figure class="screenshot-card">
-            <figcaption>Setup, Comparables Search &amp; Adjustments Errors</figcaption>
-            <img
-              src="./screenshots/error-states-1-setup-search-adjustments.png"
-              alt="Setup, Comparables Search, and Adjustments error states"
-            />
-          </figure>
-          <figure class="screenshot-card">
-            <figcaption>Pricing, AI Chat, Autosave &amp; Report Errors</figcaption>
-            <img
-              src="./screenshots/error-states-2-pricing-chat-report.png"
-              alt="Pricing, AI Chat, Autosave, and Report error states"
-            />
-          </figure>
-          <figure class="screenshot-card">
-            <figcaption>Client-Facing Shared Report Unavailable</figcaption>
-            <img
-              src="./screenshots/error-states-3-shared-report-unavailable.png"
-              alt="Shared report unavailable or expired"
-            />
-          </figure>
-        </div>
-      </section>
 
       <section id="setup" class="section">
         <h2>1. Setup &amp; One-Shot CMA</h2>
@@ -863,6 +874,12 @@
               </tr>
             </tbody>
           </table>
+        </div>
+        <div class="error-shots">
+          <figure class="error-shot">
+            <figcaption>One-Shot CMA build failed</figcaption>
+            <img src="./screenshots/error-setup-oneshot.png" alt="We could not finish your CMA error card with Try again button" loading="lazy" />
+          </figure>
         </div>
       </section>
 
@@ -916,6 +933,16 @@
             </tbody>
           </table>
         </div>
+        <div class="error-shots">
+          <figure class="error-shot">
+            <figcaption>Map search status pill</figcaption>
+            <img class="pill-shot" src="./screenshots/error-comparables-search-failed.png" alt="Search failed Retry map status pill" loading="lazy" />
+          </figure>
+          <figure class="error-shot">
+            <figcaption>Pagination / Load more error banner</figcaption>
+            <img src="./screenshots/error-comparables-load-more.png" alt="Couldn't load more. Try again, or search again to refresh the list." loading="lazy" />
+          </figure>
+        </div>
       </section>
 
       <section id="adjustments" class="section">
@@ -953,6 +980,12 @@
             </tbody>
           </table>
         </div>
+        <div class="error-shots">
+          <figure class="error-shot">
+            <figcaption>Adjustment calculation / recalculation error banner</figcaption>
+            <img src="./screenshots/error-adjustments-recalc.png" alt="Couldn't recalculate. Your last numbers are still shown. with Retry button" loading="lazy" />
+          </figure>
+        </div>
       </section>
 
       <section id="pricing" class="section">
@@ -974,6 +1007,12 @@
               </tr>
             </tbody>
           </table>
+        </div>
+        <div class="error-shots">
+          <figure class="error-shot">
+            <figcaption>Estimate calculation error banner</figcaption>
+            <img src="./screenshots/error-pricing-estimate.png" alt="Couldn't calculate the estimate. You can still enter your price yourself. with Retry button" loading="lazy" />
+          </figure>
         </div>
       </section>
 
@@ -1012,6 +1051,16 @@
             </tbody>
           </table>
         </div>
+        <div class="error-shots">
+          <figure class="error-shot">
+            <figcaption>AI chat error banner</figcaption>
+            <img src="./screenshots/error-chat-generic.png" alt="Something went wrong. chat error banner" loading="lazy" />
+          </figure>
+          <figure class="error-shot">
+            <figcaption>Offline connection banner</figcaption>
+            <img src="./screenshots/error-chat-offline.png" alt="offline — messages will fail until you reconnect banner" loading="lazy" />
+          </figure>
+        </div>
       </section>
 
       <section id="saving" class="section">
@@ -1043,6 +1092,12 @@
               </tr>
             </tbody>
           </table>
+        </div>
+        <div class="error-shots">
+          <figure class="error-shot">
+            <figcaption>Header autosave retry indicator</figcaption>
+            <img src="./screenshots/error-saving-retrying.png" alt="Couldn't save — retrying header indicator" loading="lazy" />
+          </figure>
         </div>
       </section>
 
@@ -1081,6 +1136,12 @@
             </tbody>
           </table>
         </div>
+        <div class="error-shots">
+          <figure class="error-shot">
+            <figcaption>PDF export failure banner</figcaption>
+            <img src="./screenshots/error-report-export.png" alt="Export failed. Your report is unchanged. banner" loading="lazy" />
+          </figure>
+        </div>
       </section>
 
       <section id="shared-link" class="section">
@@ -1117,6 +1178,12 @@
               </tr>
             </tbody>
           </table>
+        </div>
+        <div class="error-shots">
+          <figure class="error-shot">
+            <figcaption>Unavailable, revoked, or expired share link</figcaption>
+            <img class="card-shot" src="./screenshots/error-shared-unavailable.png" alt="This link is not available — It may have been turned off or expired." loading="lazy" />
+          </figure>
         </div>
       </section>
 
