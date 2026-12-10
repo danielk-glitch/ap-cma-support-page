@@ -782,8 +782,9 @@
           <li>
             <strong>Thin comparables on initial search:</strong> In some areas, the initial query
             returns very few comps due to behind-the-scenes <strong>Gates</strong> and
-            <strong>Picking</strong> rules in <code>/settings/cma</code>. Have the user widen
-            filters/map area or relax Gates in CMA Settings.
+            <strong>Picking</strong> rules in <code>/settings/cma</code>. Have the user go to
+            <strong>CMA Settings &rarr; Gates</strong> and switch gates to
+            <strong>Flexible</strong> or <strong>Off</strong>, or widen their filters/map area.
           </li>
         </ul>
       </section>
@@ -885,6 +886,12 @@
 
       <section id="comparables" class="section">
         <h2>2. Comparables, Map Search &amp; Thin Results</h2>
+        <div class="callout">
+          <strong>Common Beta Question — &ldquo;Not enough comps returned from the start&rdquo;:</strong>
+          Advise the user to open <strong>CMA Settings (<code>/settings/cma</code>) &rarr; Gates</strong>
+          and switch the gates to <strong>Flexible</strong> or turn them <strong>Off</strong>, then
+          re-run the search.
+        </div>
         <div class="table-wrap">
           <table>
             <thead>
@@ -903,8 +910,8 @@
                   or MLS coverage is sparse.
                 </td>
                 <td>
-                  1) Widen filters or map area.<br />
-                  2) Relax strict rules in <strong>CMA Settings &rarr; Gates &amp; Picking</strong>.<br />
+                  1) Open <strong>CMA Settings (<code>/settings/cma</code>) &rarr; Gates</strong> and switch gates to <strong>Flexible</strong> or <strong>Off</strong>.<br />
+                  2) Widen filters or map area.<br />
                   3) Use <strong>Add Comparable</strong> to add listings manually.<br />
                   4) Log the market via the
                   <a href="https://mzpa58e39tq.typeform.com/to/UTTsO9pI" target="_blank" rel="noreferrer">feedback form</a>.
@@ -1114,6 +1121,18 @@
             </thead>
             <tbody>
               <tr>
+                <td><span class="ui-msg">Since this report was built: the estimate went from &hellip;</span> (yellow banner with <strong>Update report</strong> / <strong>Keep as it is</strong>)</td>
+                <td>
+                  The user went back and edited comparables, adjustments, or pricing after the report
+                  was already generated, so the report&rsquo;s numbers are out of sync with the latest estimate.
+                </td>
+                <td>
+                  Click <strong>Update report</strong> to refresh the estimate, chart, and map data
+                  (custom page edits stay intact), or <strong>Keep as it is</strong> to preserve the
+                  earlier snapshot.
+                </td>
+              </tr>
+              <tr>
                 <td><span class="ui-msg">Export failed. Your report is unchanged.</span> / <span class="ui-msg">Could not make the PDF from here</span></td>
                 <td>PDF generation failed (empty report, map image failed, or server timeout).</td>
                 <td>Retry from inside the Report step. Reload the report if a map image looks broken.</td>
@@ -1137,6 +1156,10 @@
           </table>
         </div>
         <div class="error-shots">
+          <figure class="error-shot">
+            <figcaption>Stale report banner (estimate changed after report was built)</figcaption>
+            <img src="./screenshots/error-report-stale.png" alt="Since this report was built yellow banner with Update report and Keep as it is buttons" loading="lazy" />
+          </figure>
           <figure class="error-shot">
             <figcaption>PDF export failure banner</figcaption>
             <img src="./screenshots/error-report-export.png" alt="Export failed. Your report is unchanged. banner" loading="lazy" />
