@@ -551,6 +551,49 @@
         max-width: 440px;
       }
 
+      /* FAQ tab cards */
+      .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-sm);
+      }
+
+      .faq-item {
+        padding: var(--space-md);
+        border-radius: var(--radius-row);
+        background: var(--color-surface);
+        border: 1px solid var(--color-rule);
+        box-shadow: var(--shadow-float);
+      }
+
+      .faq-item h3 {
+        margin: 0 0 var(--space-2xs);
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--color-ink);
+      }
+
+      .faq-item p {
+        margin: 0 0 var(--space-xs);
+        font-size: 14px;
+        color: var(--color-ink-secondary);
+        line-height: 1.55;
+        max-width: 72ch;
+      }
+
+      .faq-item p:last-child {
+        margin-bottom: 0;
+      }
+
+      .faq-item .faq-shot {
+        margin-top: var(--space-xs);
+        display: block;
+        max-width: 100%;
+        height: auto;
+        border-radius: var(--radius-control);
+        border: 1px solid var(--color-rule);
+      }
+
       /* Quick Jump Pills */
       .jump-links {
         display: flex;
@@ -604,6 +647,9 @@
           </button>
           <button type="button" role="tab" id="tab-error-states" aria-selected="false" aria-controls="panel-error-states">
             Error States &amp; Edge Cases
+          </button>
+          <button type="button" role="tab" id="tab-faq" aria-selected="false" aria-controls="panel-faq">
+            FAQ
           </button>
         </nav>
       </div>
@@ -1263,6 +1309,38 @@
       </section>
     
       </div>
+
+      <div id="panel-faq" class="tab-panel" role="tabpanel" aria-labelledby="tab-faq" hidden>
+        <div class="page-header">
+          <h1>Frequently Asked Questions</h1>
+          <p>
+            Common agent questions, edge cases, and quick answers collected during the AreaPro CMA
+            Beta.
+          </p>
+        </div>
+
+        <div class="faq-list" id="faq-list">
+          <article class="faq-item">
+            <h3>Why aren&rsquo;t there enough comparables returned from the start?</h3>
+            <p>
+              In some markets, behind-the-scenes <strong>Gates</strong> rules filter out listings
+              during the initial search. Advise the user to open
+              <strong>CMA Settings (<code>/settings/cma</code>) &rarr; Gates</strong> and switch
+              gates to <strong>Flexible</strong> or <strong>Off</strong>, then re-run the search.
+            </p>
+          </article>
+
+          <article class="faq-item">
+            <h3>Why didn&rsquo;t my comparables update after I went back and edited the subject property?</h3>
+            <p>
+              Going back to edit the subject property after the initial search and returning to Step
+              2 does not automatically re-search or auto-pick new best comparables. Advise agents to
+              make subject corrections in Step 1 before advancing, or manually re-run search/filters
+              in Step 2 (or start a fresh CMA) after major edits.
+            </p>
+          </article>
+        </div>
+      </div>
     </main>
 
     <dialog id="lightbox" class="lightbox" aria-label="Expanded screenshot">
@@ -1280,10 +1358,14 @@
             btn: document.getElementById("tab-error-states"),
             panel: document.getElementById("panel-error-states"),
           },
+          faq: {
+            btn: document.getElementById("tab-faq"),
+            panel: document.getElementById("panel-faq"),
+          },
         };
 
         function showTab(name, scrollTop) {
-          const key = name === "error-states" ? "error-states" : "overview";
+          const key = tabs[name] ? name : "overview";
           Object.entries(tabs).forEach(([k, t]) => {
             const active = k === key;
             t.btn.classList.toggle("active", active);
@@ -1301,6 +1383,10 @@
           history.replaceState(null, "", "#error-states");
           showTab("error-states", true);
         });
+        tabs.faq.btn.addEventListener("click", () => {
+          history.replaceState(null, "", "#faq");
+          showTab("faq", true);
+        });
 
         document.querySelectorAll("[data-tab-link]").forEach((el) => {
           el.addEventListener("click", (e) => {
@@ -1315,6 +1401,8 @@
           const hash = window.location.hash.replace("#", "");
           if (!hash || hash === "overview") {
             showTab("overview", false);
+          } else if (hash === "faq") {
+            showTab("faq", false);
           } else if (hash === "error-states" || document.querySelector("#panel-error-states #" + CSS.escape(hash))) {
             showTab("error-states", false);
           }
